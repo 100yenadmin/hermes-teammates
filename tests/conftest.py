@@ -14,11 +14,37 @@ if os.environ.get('HERMES_SOURCE'):
     sys.path.insert(0, os.environ['HERMES_SOURCE'])
 
 
+def _ambient_board():
+    """The board this process would use if no fixture pinned one — resolved before any fixture runs."""
+    try:
+        from hermes_cli import kanban_db
+        return kanban_db.kanban_db_path()
+    except Exception:  # a checkout the tests cannot import yet is reported by the tests themselves
+        return None
+
+
+AMBIENT_BOARD = _ambient_board()
+
+
+@pytest.fixture(scope='session')
+def ambient_board():
+    """The board the ambient environment points at, captured before any fixture pinned one."""
+    return AMBIENT_BOARD
+
+
 @pytest.fixture(autouse=True)
 def hermes_home(monkeypatch, tmp_path):
     monkeypatch.setenv('HERMES_HOME', str(tmp_path / 'hermes'))
-    monkeypatch.delenv('HERMES_KANBAN_DB', raising=False)
-    monkeypatch.delenv('HERMES_KANBAN_BOARD', raising=False)
+    # The board does NOT follow HERMES_HOME. kanban_home() reads HERMES_KANBAN_HOME and otherwise
+    # takes the default Hermes root, and _hermes_root_of() prefers that root whenever HERMES_HOME
+    # resolves under it — which it does on any host whose TMPDIR sits inside ~/.hermes, so tmp_path
+    # still handed tests the operator's live board. Pin the kanban home into the tmp tree and drop
+    # every override that outranks it: workspaces_root() and attachments_root() read their own env
+    # pins, not the home.
+    monkeypatch.setenv('HERMES_KANBAN_HOME', str(tmp_path / 'kanban'))
+    for name in ('HERMES_KANBAN_DB', 'HERMES_KANBAN_BOARD', 'HERMES_KANBAN_WORKSPACES_ROOT',
+                 'HERMES_KANBAN_ATTACHMENTS_ROOT', 'HERMES_KANBAN_WORKSPACE'):
+        monkeypatch.delenv(name, raising=False)
 
 
 def load_plugin():
