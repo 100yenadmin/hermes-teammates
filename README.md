@@ -2,6 +2,12 @@
 
 ![Hermes Teammates](docs/media/banner.png)
 
+> **Maintenance ended on 25 December 2026.** Version 1.8.0 is the last release, made for Hermes 0.21.4 through 1.2.
+> From Hermes 1.3, a teammate call may keep waiting after you press stop, with no error shown
+> ([#157](https://github.com/100yenadmin/hermes-teammates/issues/157)), so check before you upgrade. For new setups,
+> use Hermes' built-in `delegate_task` for quick parallel work, or its Kanban board with Hermes profiles for longer
+> work. Details are in the [roadmap](ROADMAP.md).
+
 **Give your Hermes agent a fixed team: named teammates with roles, follow-ups that keep context, and a Kanban review lane.**
 
 ▶ **[Watch the 86-second demo](https://x.com/ElectricSheepIO/status/2119799763600306451)**
@@ -10,7 +16,7 @@ https://github.com/user-attachments/assets/ee5f610f-32f7-47ab-aa53-31094c485cb1
 
 [![Latest release](https://img.shields.io/github/v/release/100yenadmin/hermes-teammates?label=release)](https://github.com/100yenadmin/hermes-teammates/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/100yenadmin/hermes-teammates)](LICENSE)
-[![Hermes 0.21.4 or newer](https://img.shields.io/badge/Hermes-%E2%89%A5%200.21.4-blue)](#compatibility)
+[![Hermes 0.21.4 to 1.2](https://img.shields.io/badge/Hermes-0.21.4%20to%201.2-blue)](#compatibility)
 [![CI](https://github.com/100yenadmin/hermes-teammates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/100yenadmin/hermes-teammates/actions/workflows/ci.yml)
 
 ## Install
@@ -19,7 +25,7 @@ https://github.com/user-attachments/assets/ee5f610f-32f7-47ab-aa53-31094c485cb1
 hermes plugins install 100yenadmin/hermes-teammates --enable
 ```
 
-It needs [Hermes Agent](https://github.com/NousResearch/hermes-agent) 0.21.4 or newer (tested on 0.23.0), with
+It needs [Hermes Agent](https://github.com/NousResearch/hermes-agent) 0.21.4 through 1.2, with
 plugins running in process, which is the default. There are no extra packages and no API keys to add: teammates use
 your agent's own provider and credentials. Add a roster, then restart the gateway (or the CLI session) so the tools
 register, and start a new chat.
@@ -510,7 +516,8 @@ Runs already read with check/wait get no notice. The roster shows `push completi
 
 ## Compatibility
 
-- Requires Hermes **0.21.4 or newer**. CI runs against a pinned upstream commit and against `main`.
+- Made for Hermes **0.21.4 through 1.2**. From 1.3 it may miss a stop without showing an error
+  ([#157](https://github.com/100yenadmin/hermes-teammates/issues/157)).
 - Runs with `plugins.isolation: in_process` (the default). Under `plugins.isolation: host`, every tool except the
   roster answers `unsupported_isolation`. Hermes builds with NousResearch/hermes-agent#137167 can carry launches across
   the plugin-host boundary. But calls made after a tool returns (run monitors) cannot yet resolve their parent
@@ -669,6 +676,6 @@ Report toolset escapes, cross-profile access or leaked credentials through a [pr
 ## Releases and license
 
 - [Releases](https://github.com/100yenadmin/hermes-teammates/releases) and the [CHANGELOG](CHANGELOG.md)
-- [Vision](VISION.md) (goal, users, which Hermes surfaces work) and the [roadmap](ROADMAP.md)
+- [Vision](VISION.md) (goal, users, which Hermes surfaces work) and the [roadmap](ROADMAP.md) (maintenance has ended)
 - [Contributing](CONTRIBUTING.md) and the [security policy](SECURITY.md)
 - [MIT license](LICENSE). Maintained by [@100yenadmin](https://github.com/100yenadmin) (Electric Sheep).

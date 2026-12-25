@@ -21,9 +21,9 @@ board each finished card waits in Review for approval before the next step start
 |---|---|---|
 | CLI (`hermes chat`, classic CLI) | Supported | All tools and `/teammates`. Completion notices need `allow_gateway_injection` on Hermes 0.23.1. |
 | TUI | Supported, with a gap | All tools work, but Hermes does not wake TUI chats when a card reaches Review. |
-| Hermes Desktop and `hermes serve` | Supported | Settings form and the Kanban page. Wakes on Review from Hermes 0.22.6. There is no plugin pane yet (#108). |
+| Hermes Desktop and `hermes serve` | Supported | Settings form and the Kanban page. Wakes on Review from Hermes 0.22.6. There is no plugin pane. |
 | Telegram and other messaging gateways | Supported | All tools and `/teammates`. Wakes on Review from Hermes 0.21.6. A profile with an explicit `platform_toolsets` list must include `teammates`. |
-| API server | Not proven yet | The tools are ordinary agent tools, so a turn with the `teammates` toolset should be able to use them. A real run is owed (#147). |
+| API server | Not proven | The tools are ordinary agent tools, so a turn with the `teammates` toolset should be able to use them. We never proved it with a real run. |
 
 ## Non-goals
 
@@ -36,4 +36,4 @@ board each finished card waits in Review for approval before the next step start
   may do.
 - **No cost accounting beyond what Hermes reports.** Token receipts come from Hermes' lifecycle hooks.
 
-See [ROADMAP.md](ROADMAP.md) for what ships next.
+Maintenance ended on 25 December 2026. See [ROADMAP.md](ROADMAP.md) for what that means and what to use instead.

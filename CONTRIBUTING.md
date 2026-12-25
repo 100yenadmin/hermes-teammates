@@ -2,6 +2,9 @@
 
 Thanks for helping improve Hermes Teammates, a plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent).
 
+**Maintenance ended on 25 December 2026** (see the [roadmap](ROADMAP.md)). Bug reports and pull requests may not get an
+answer. You're welcome to fork the project.
+
 ## Reporting a bug
 
 - Use the [bug report form](https://github.com/100yenadmin/hermes-teammates/issues/new?template=bug_report.yml). Include the plugin version and source from `hermes plugins list --json`, and `hermes --version`.
