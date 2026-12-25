@@ -1,24 +1,30 @@
 # Roadmap
 
-Latest release: [1.8.0](https://github.com/100yenadmin/hermes-teammates/releases/latest) (2026-11-14). Progress
-counts Now and Next only. Later items wait on Hermes core or on another benchmark run.
+Maintenance ended on 25 December 2026. [1.8.0](https://github.com/100yenadmin/hermes-teammates/releases/latest)
+(14 November 2026) is the last release, and nothing further is planned.
 
-## Now
+## Which Hermes versions work
 
-- [ ] #138 Test-order bug: the r2 flush test fails when test_v020 runs first.
-- [ ] #103 Proof gate: an optional per-teammate check before a card goes to Review.
+- **0.21.4 through 1.2.** We last ran the test suite on Hermes 1.0.8 and 1.1.0 (December 2026) and found no fault in
+  the plugin itself; the few failures were in our tests. Hermes 1.2 isn't out yet, but its plugin guide says the
+  older module names Teammates uses stay supported through 1.2.
+- **From 1.3: check before you upgrade.** Hermes may remove those names. Teammates would still load and show no
+  error, but a call could keep waiting after you press stop, and a pause on starting subagents would be ignored. See
+  [#157](https://github.com/100yenadmin/hermes-teammates/issues/157).
 
-## Next
+## What to use instead
 
-- [ ] #109 Per-teammate lessons carried into later runs.
-- [ ] #147 Prove teammates on the Hermes API server.
-- [ ] #108 Hermes Desktop pane: roster, live runs and the ledger.
+- **Quick parallel work:** Hermes' built-in `delegate_task`.
+- **Longer work you want to track and approve:** Hermes' own Kanban board, with cards assigned to Hermes profiles.
 
-## Later
+## Not going ahead
 
-- Waiting on Hermes core: #77 (lifecycle result fields), #105 (structured outputs), #107 (per-run time and token
-  budgets), #12 (public Kanban modules).
-- Benchmark follow-ups, only if another measurement runs: #20, #37, #46, #47, #48, #67.
+These ideas were planned or parked, and won't be built here: a proof check before Review (#103), lessons carried into
+later runs (#109), a Hermes Desktop pane (#108), a proof run on the API server (#147), structured outputs (#105),
+per-run budgets (#107), extra lifecycle details (#77), public Kanban modules (#12), and the benchmark follow-ups (#20,
+#37, #46, #47, #48, #67). A test-order bug that never affected users (#138) also stays as it is.
+
+The code is MIT licensed, so you're welcome to fork it and take any of these further.
 
 ## Shipped
 
